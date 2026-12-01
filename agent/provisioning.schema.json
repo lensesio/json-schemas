@@ -695,6 +695,58 @@
         "required": ["name", "version", "configuration"]
       }
     },
+    "kerberos": {
+      "type": "array",
+      "description": "Kerberos configuration (krb5.conf) for connections that use Kerberos (GSSAPI) authentication.",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Kerberos name.",
+            "enum": ["kerberos"],
+            "default": "kerberos"
+          },
+          "editorTag": {
+            "type": "string",
+            "description": "Tag for editor support only"
+          },
+          "version": {
+            "type": "integer",
+            "description": "Kerberos version.",
+            "default": 1
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags for this Kerberos connection.",
+            "default": []
+          },
+          "configuration": {
+            "type": "object",
+            "description": "Kerberos connection configuration.",
+            "properties": {
+              "kerberosKrb5": {
+                "type": "object",
+                "description": "Kerberos configuration file (krb5.conf).",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "description": "Enter a unique krb5.conf file name."
+                  }
+                },
+                "required": ["file"]
+              }
+            },
+            "required": ["kerberosKrb5"]
+          }
+        },
+        "required": ["name", "version", "configuration"]
+      }
+    },
     "confluentSchemaRegistry": {
       "type": "array",
       "description": "A Confluent Schema Registry service.",
@@ -3131,6 +3183,25 @@
               },
               "# metricsSsl": {
                 "# value": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Kerberos",
+      "body": {
+        "## Template": "Kerberos",
+        "kerberos": [
+          {
+            "name": "kerberos",
+            "editorTag": "Kerberos",
+            "version": 1,
+            "tags": "[]",
+            "configuration": {
+              "kerberosKrb5": {
+                "file": "krb5.conf"
               }
             }
           }
