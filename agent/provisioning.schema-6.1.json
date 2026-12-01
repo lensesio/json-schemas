@@ -30,6 +30,7 @@
         "SSL/TLS",
         "Mutual SSL/TLS",
         "Zookeeper",
+        "Kerberos",
         "No Auth",
         "HTTP Basic Auth",
         "HTTP Basic Auth, SSL/TLS",
@@ -1119,6 +1120,19 @@
         "value"
       ]
     },
+    "kerberosKrb5": {
+      "type": "object",
+      "description": "Kerberos configuration file (krb5.conf).",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Enter a unique krb5.conf file name."
+        }
+      },
+      "required": [
+        "file"
+      ]
+    },
     "server": {
       "type": "object",
       "description": "Lenses HQ server address.",
@@ -1279,6 +1293,14 @@
       "description": "Editor tag for Lenses UX (Zookeeper connection).",
       "enum": [
         "Zookeeper"
+      ]
+    },
+    "editorTagKerberos": {
+      "type": "string",
+      "title": "Editor Tag",
+      "description": "Editor tag for Lenses UX (Kerberos connection).",
+      "enum": [
+        "Kerberos"
       ]
     },
     "editorTagConnect": {
@@ -2044,6 +2066,50 @@
             },
             "required": [
               "zookeeperUrls"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "configuration"
+        ]
+      }
+    },
+    "kerberos": {
+      "type": "array",
+      "description": "Kerberos configuration (krb5.conf) for connections that use Kerberos (GSSAPI) authentication.",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Kerberos name.",
+            "enum": [
+              "kerberos"
+            ],
+            "default": "kerberos"
+          },
+          "editorTag": {
+            "$ref": "#/definitions/editorTagKerberos"
+          },
+          "version": {
+            "$ref": "#/definitions/version"
+          },
+          "tags": {
+            "$ref": "#/definitions/tags"
+          },
+          "configuration": {
+            "type": "object",
+            "description": "Kerberos connection configuration.",
+            "properties": {
+              "kerberosKrb5": {
+                "$ref": "#/definitions/kerberosKrb5"
+              }
+            },
+            "required": [
+              "kerberosKrb5"
             ]
           }
         },
@@ -4399,6 +4465,25 @@
               },
               "# metricsRateLimitingBackoff": {
                 "# value": 30000
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Kerberos",
+      "body": {
+        "## Template": "Kerberos",
+        "kerberos": [
+          {
+            "name": "kerberos",
+            "editorTag": "Kerberos",
+            "version": 1,
+            "tags": "[]",
+            "configuration": {
+              "kerberosKrb5": {
+                "file": "krb5.conf"
               }
             }
           }
